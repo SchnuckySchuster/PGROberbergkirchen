@@ -2,7 +2,7 @@
 
 Diese statische Website informiert über die Arbeit des Pfarrgemeinderats Oberbergkirchen. Veranstaltungen, Bilder und Artikel werden über Dateien unter `redaktioneller_inhalt/` gepflegt. Ein CMS ist nicht erforderlich.
 
-Der verbindliche fachliche Arbeitsauftrag steht in `KI/Auftrag.md`.
+Die dauerhaften fachlichen Anforderungen stehen in [KI/README.md](KI/README.md). Der aktuelle Arbeitsauftrag steht in [KI/AUFTRAG.md](KI/AUFTRAG.md); der Einstieg für die KI erfolgt über [KI/AGGENTS.md](KI/AGGENTS.md).
 
 ## Voraussetzungen
 
@@ -280,6 +280,12 @@ Alle über GitHub Pages veröffentlichten Bilder sind grundsätzlich öffentlich
 - `werkzeuge/veroeffentlichen.command` – prüfen, speichern und zu GitHub übertragen
 - `.github/workflows/pages.yml` – automatische GitHub-Pages-Veröffentlichung
 - `package.json` – benötigte Node.js-Komponenten und Befehle
-- `KI/Auftrag.md` – verbindlicher Projektauftrag
+- `KI/` – Projekteinstieg, KI-Arbeitsregeln, fachliche Dokumentation, aktueller Auftrag und Kommunikationsprotokoll
 
 Die Website verwendet keine externen Schriftarten, keine Analyse- oder Trackingdienste und kein externes Markdown-Skript.
+
+## Pfarrheim-Demo für die Kirchenverwaltung
+
+Die vorhandene Unterseite unter `pfarrheim/` wird als lokale Vermietungsdemo weiterentwickelt. Zum Ansehen auf `werkzeuge/start_pfarrheim_demo.command` doppelklicken. Dieser Start ist unabhängig von der PGR-Vorschau und veröffentlicht nichts.
+
+Die Demo zeigt Räume, Beispielbilder, einen Belegungskalender aus `pfarrheim/belegung.csv` und herunterladbare Dokumententwürfe. Alle Belegungen sind erfunden. Die [Pflegeanleitung](pfarrheim/README.md) beschreibt Kalender, Raumtexte und Dokumente. Das Pfarrheim bleibt aus dem Veröffentlichungspaket ausgeschlossen.

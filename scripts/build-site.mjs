@@ -191,4 +191,17 @@ const sitemapEntries = [
 await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`);
 await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', siteUrl).href}\n`);
 await writeFile(path.join(dist, '.nojekyll'), '');
-console.log(`Veröffentlichungspaket unter dist/ erstellt (${articleCatalog.length} indexierbare Artikel).`);
+
+// Die Demo ist nur direkt erreichbar: kein Link auf der PGR-Seite und kein Sitemap-Eintrag.
+// Bildkopien auch im frischen GitHub-Checkout erzeugen; Originalfotos nicht ausliefern.
+await import('./optimize-pfarrheim-images.mjs');
+const demoSource = path.join(root, 'pfarrheim');
+const demoOutput = path.join(dist, 'pfarrheim');
+await mkdir(demoOutput, { recursive: true });
+for (const file of ['index.html', 'styles.css', 'app.js', 'kalender.mjs', 'belegung.csv']) {
+  await cp(path.join(demoSource, file), path.join(demoOutput, file));
+}
+for (const directory of ['raeume', 'dokumente', 'bilder/optimiert']) {
+  await cp(path.join(demoSource, directory), path.join(demoOutput, directory), { recursive: true });
+}
+console.log(`Veröffentlichungspaket unter dist/ erstellt (${articleCatalog.length} indexierbare Artikel und direkt erreichbare Pfarrheim-Demo).`);

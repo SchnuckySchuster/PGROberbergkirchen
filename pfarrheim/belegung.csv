@@ -1,0 +1,23 @@
+Datum;Von;Bis;Raum;Status
+2026-12-02;09:00;13:00;Großer Saal;Belegt
+2026-12-02;08:00;14:00;Küche;Belegt
+2026-12-04;16:00;23:00;Großer Saal;Belegt
+2026-12-04;16:00;23:00;Küche;Belegt
+2026-12-05;09:00;12:00;Gewölberaum 1;Vorgemerkt
+2026-12-06;10:00;18:00;Gewölberaum 1;Belegt
+2026-12-06;10:00;18:00;Gewölberaum 2;Belegt
+2026-12-09;18:00;22:00;Gewölberaum 2;Belegt
+2026-12-12;09:00;12:00;Großer Saal;Belegt
+2026-12-12;15:00;23:00;Großer Saal;Belegt
+2026-12-12;14:00;23:00;Küche;Belegt
+2026-12-15;00:00;24:00;Küche;Gesperrt
+2026-12-18;17:00;23:00;Großer Saal;Vorgemerkt
+2026-12-19;10:00;16:00;Gewölberaum 1;Belegt
+2026-12-24;00:00;24:00;Großer Saal;Gesperrt
+2026-12-24;00:00;24:00;Gewölberaum 1;Gesperrt
+2026-12-24;00:00;24:00;Gewölberaum 2;Gesperrt
+2026-12-24;00:00;24:00;Küche;Gesperrt
+2027-01-08;14:00;22:00;Großer Saal;Belegt
+2027-01-08;13:00;23:00;Küche;Belegt
+2027-01-16;09:00;13:00;Gewölberaum 1;Belegt
+2027-01-16;09:00;13:00;Gewölberaum 2;Belegt

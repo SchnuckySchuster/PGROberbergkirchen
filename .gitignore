@@ -1,4 +1,5 @@
 .DS_Store
 node_modules/
 redaktioneller_inhalt/optimiert/
+pfarrheim/bilder/optimiert/
 dist/

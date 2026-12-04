@@ -1,6 +1,6 @@
 # Pfarrheim Oberbergkirchen – lokale Demo
 
-Schritt 1 dient als Beispielseite für das Gespräch mit der Kirchenverwaltung. Alle Kalenderbelegungen sind erfunden, die Fotos zeigen andere Orte und die Dokumente sind unverbindliche Gesprächsentwürfe. Echte Fotos und Texte, freigegebene Dokumente und echte Belegungen folgen in späteren Schritten.
+Schritt 1 dient als Beispielseite für das Gespräch mit der Kirchenverwaltung. Die Fotos zeigen inzwischen die tatsächlichen Räume, den Parkplatz und die Außenanlagen des Pfarrheims im Winter. Die Raumtexte wurden dazu ergänzt. Kalenderbelegungen bleiben erfunden und Dokumente unverbindliche Gesprächsentwürfe. Bessere Sommerfotos, ergänzende Raumdaten, freigegebene Dokumente und echte Belegungen folgen später.
 
 ## Demo öffnen
 
@@ -44,19 +44,51 @@ Die Demo startet bewusst im Dezember 2026 und enthält außerdem Einträge im Ja
 
 ## Räume und Bilder
 
-Kurze Raumvorstellungen stehen in `index.html`. Die aufklappbaren ausführlichen Texte stehen unter `raeume/` als Markdown:
+Das bestehende Layout bleibt erhalten. Die Reihenfolge der Raumkarten ist: Eingangsbereich, großer Saal mit Bühne, Küche mit Vorraum, Gewölbe 1, Gewölbe 2. Stuhllager und moderne Sanitäranlagen erscheinen in einem kleineren Informationsbereich; Parkplatz und Außenanlagen bekommen eigene Bilder. Im Seitenkopf ist eine Außenaufnahme des Hauses zu sehen.
 
-- `grosser-saal.md`
-- `gewoelberaeume.md`
-- `kueche.md`
+Die Originalfotos unter `bilder/` bleiben unverändert. Mit folgendem Befehl entstehen verkleinerte WebP-Kopien unter `bilder/optimiert/`:
 
-Unterstützt werden Überschriften, Absätze, Aufzählungen, **Fettdruck** und lokale eingebettete Bilder. Beispiel aus einer Raumdatei:
-
-```md
-![Beschreibung des Bildes](../bilder/beispiel-saal.jpg)
+```sh
+npm run update:pfarrheim
 ```
 
-Die Fotos liegen lokal unter `bilder/`, Quellen und Lizenzverweise in `bilder/QUELLEN.md`. Es werden beim Aufruf keine externen Bilder, Schriften oder Kalender geladen. Für die Gewölberäume wird vorläufig ein ausdrücklich gekennzeichnetes Stimmungsbild mit Rundbogen verwendet.
+Der Demo-Starter führt diesen Schritt vor dem Serverstart automatisch aus. Benötigt werden Node.js und die vorhandene Projektabhängigkeit `sharp` (bei Bedarf einmal `npm install` im Projektordner). Bereits aktuelle Bilder werden übersprungen. Die erzeugten Kopien werden nicht in Git gespeichert; das Bildverzeichnis lässt sich jederzeit aus den Originalen neu erzeugen. Das Skript verarbeitet nur die Pfarrheim-Bilder, getrennt von den PGR-Katalogen und deren Veröffentlichungs-Build.
+
+### Auswahl von Hand ändern
+
+- Hauptbilder und kurze Raumtexte direkt in `pfarrheim/index.html` ändern.
+- Weitere Fotos und ausführliche Texte in der jeweiligen Markdown-Datei unter `pfarrheim/raeume/` ändern.
+- Alle 35 vorhandenen Originalbilder werden aufbereitet. Für einen Austausch kann ein anderer Pfad aus `bilder/optimiert/katalog.json` übernommen werden. Bildbeschreibung und Bildunterschrift bitte passend ändern.
+- Die optimierten Ordner- und Dateinamen ersetzen Umlaute durch `ae`, `oe` und `ue`; die Originalnamen bleiben erhalten.
+- Nach einem Austausch beziehungsweise neuen Originalen `npm run update:pfarrheim` ausführen und die Browserseite neu laden.
+- Ein Klick auf ein Foto öffnet die vollständige Bildansicht in einem neuen Tab.
+
+Die aktuelle Auswahl der Hauptbilder:
+
+| Bereich | Datei unter `bilder/optimiert/` |
+| --- | --- |
+| Einstieg / Außenansicht | `hof/hof_3.webp` |
+| Eingangsbereich | `eingangsbereich/eingang_2.webp` |
+| Saal | `saal/saal_3.webp` |
+| Küche | `kueche/kueche_5.webp` |
+| Gewölbe 1 | `gewoelbe1/gewoelbe1_3.webp` |
+| Gewölbe 2 | `gewoelbe2/gewoelbe2_1.webp` |
+| Bestuhlung und Tische | `stuhllager/stuhllager.webp` |
+| Sanitäranlagen | `wc/wc_2.webp` |
+| Parkplatz | `hof/parkplatz.webp` |
+| Außenanlagen | `hof/hof_4.webp` |
+
+Die Bilder „Vorraum der Küche“ und „Küche im Überblick“ stehen zusammen mit Herd und Spülmaschine in der aufklappbaren Küchenbeschreibung (`raeume/kueche.md`).
+
+Ausführliche Raumtexte liegen in `eingangsbereich.md`, `grosser-saal.md`, `kueche.md`, `gewoelbe1.md` und `gewoelbe2.md`. Die bisherige Datei `gewoelberaeume.md` bleibt als gemeinsamer Überblick erhalten; die beiden Karten verwenden jetzt die einzelnen Raumdateien.
+
+Unterstützt werden Überschriften, Absätze, Aufzählungen, **Fettdruck** und lokale Bilder. Beispiel aus einer Raumdatei:
+
+```md
+![Die Bühne im großen Saal](../bilder/optimiert/saal/saal_1.webp)
+```
+
+Es werden keine externen Bilder, Schriften oder Kalender geladen. Die früheren Internet-Beispielbilder werden nicht mehr verwendet.
 
 ## Dokumententwürfe und Anfrage
 
@@ -66,9 +98,13 @@ Im Kontaktbereich kann ein Anfragetext passend zur Tages- und Raumauswahl kopier
 
 ## Prüfung und Veröffentlichung
 
+Der deutlich hervorgehobene Demo-Hinweis und die Navigation bleiben beim Scrollen gemeinsam am oberen Fensterrand. Er weist auf erfundene Kalenderbelegungen, Dokumententwürfe und die fehlende Buchungsmöglichkeit hin. Sprungziele berücksichtigen die tatsächliche Höhe dieses Kopfbereichs auch bei mehrzeiligem Text auf dem Handy.
+
+Die Aufnahme in die öffentliche Veröffentlichung ist freigegeben. Der mitlaufende Demo-Hinweis wurde zuerst lokal bereitgestellt und vom Benutzer bestätigt. Der Build ist jetzt für die direkt erreichbare Unterseite vorbereitet; auf der PGR-Startseite bleibt sie unverlinkt und verwendet weiterhin `noindex`.
+
 ```sh
 node --test pfarrheim/tests/kalender.test.mjs
 node --check pfarrheim/app.js
 ```
 
-Der bestehende Veröffentlichungs-Build bleibt unverändert: `pfarrheim/` wird nicht nach `dist/` kopiert, nicht in die Sitemap aufgenommen und nicht auf der PGR-Startseite verlinkt. Die Demo verwendet außerdem `noindex, nofollow`.
+Bei `npm run build` werden die Pfarrheim-Fotos automatisch aufbereitet. Nach `dist/pfarrheim/` gelangen nur HTML, CSS, JavaScript, Belegung, Raumtexte, Dokumententwürfe und optimierte Bilder. Originalfotos, Tests und Pflegedokumentation werden nicht ausgeliefert. Die Demo wird weder in die Sitemap aufgenommen noch auf der PGR-Startseite verlinkt und verwendet `noindex, nofollow`. Nach Commit, Merge und Push auf `main` veröffentlicht der bestehende GitHub-Workflow auch diese Unterseite. Der direkte Link lautet dann `https://schnuckyschuster.github.io/PGROberbergkirchen/pfarrheim/`.

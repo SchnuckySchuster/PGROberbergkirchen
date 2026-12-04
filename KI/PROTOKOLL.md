@@ -2,6 +2,93 @@
 
 Neue Einträge stehen oben. Zeitangaben verwenden die Zeitzone Europe/Berlin und das Format `JJJJ-MM-TT HH:MM`. Für die beim Anlegen übernommenen Nachrichten ist nur der Erfassungszeitpunkt bekannt; ihre ursprünglichen Sendezeiten liegen nicht vor.
 
+## 2026-12-04 15:55 – KI: Veröffentlichungs-Build für Demo vorbereitet
+
+Die zuvor ausdrücklich freigegebene Aufnahme der Pfarrheim-Demo ist nach Bestätigung des zuerst bereitgestellten Hinweises umgesetzt. npm run build erzeugt die Pfarrheim-WebP-Bilder bei Bedarf selbst und kopiert nur die benötigten Demo-Dateien nach dist/pfarrheim/. Originalfotos, Tests und Pflegedokumentation werden nicht ausgeliefert. Die bestehende GitHub-Actions-Pipeline verwendet bereits diesen Build; keine zusätzliche Workflow-Konfiguration nötig. Demo-Hinweis und noindex bleiben erhalten. Auf der PGR-Startseite und in der Sitemap bleibt die Demo unerwähnt.
+
+Build erfolgreich mit 13 PGR-Artikeln und der direkt erreichbaren Demo. Im erzeugten Demo-Paket sind 33 lokale Verweise sowie alle Markdown-Bildverweise und benötigten Dateien geprüft. Keine Original-PNGs im Demo-Paket, kein PGR-Link, kein Sitemap-Eintrag; git diff --check ohne Befund. Dokumentation auf den neuen Stand gebracht. Kein Commit, Merge, Push oder Veröffentlichung durch die KI durchgeführt.
+
+Antwort zur Reihenfolge: Zuerst alle gewünschten Änderungen inklusive neuer Originalfotos und des Optimierungsskripts auf dem Pfarrheim-Branch committen; dann main mit origin/main aktualisieren und den Pfarrheim-Branch nach main mergen; anschließend main pushen. Ein zusätzlicher manueller Commit nach einem normalen Merge ist gewöhnlich nicht nötig. GitHub Actions veröffentlicht danach die direkte Unterseite https://schnuckyschuster.github.io/PGROberbergkirchen/pfarrheim/ .
+
+## 2026-12-04 15:54 – Benutzer: Demo-Hinweis bestätigt, Veröffentlichungsreihenfolge erfragt
+
+sehr schön. Was muss ich tun?
+
+- nach main mergen
+- committen
+- pushen
+
+Fertig?
+
+## 2026-12-04 15:54 – KI: Bereits freigegebene Veröffentlichungsvorbereitung fortsetzen
+
+Fast: Erst die Änderungen auf dem Pfarrheim-Branch committen, dann nach main mergen und main pushen. Vorher fehlt noch die bereits beauftragte Aufnahme der Demo in den Build. Da der Hinweis jetzt passt, erledige ich diese Vorbereitung – ohne Commit oder Push. Grundlage bleibt die vorherige ausdrückliche Freigabe „1) ok, bitte aufnehmen“; zuerst sollte der Demo-Hinweis lokal gesichtet werden, was nun mit „sehr schön“ bestätigt wurde. Die aktuelle Frage erteilt keine Freigabe für Merge, Commit oder Push.
+
+## 2026-12-04 15:51 – KI: Mitlaufender Demo-Hinweis lokal bereit
+
+Der neue hervorgehobene Hinweis steht oberhalb der Navigation und bleibt mit ihr beim Scrollen am oberen Fensterrand. Text: „Demoversion – Zur Vorstellung des Pfarrheims. Kalenderbelegungen sind erfunden, Dokumente sind Entwürfe. Keine Buchung möglich.“ Die Höhe des Kopfbereichs wird für Sprungziele dynamisch berücksichtigt, auch bei mehrzeiligem Text auf kleinen Bildschirmen.
+
+JavaScript-Syntax, diff-Format und HTML-Struktur geprüft. Der bereits vom Benutzer laufende Server auf Port 8000 liefert den aktualisierten Text unter http://127.0.0.1:8000/pfarrheim/ aus. Es wurde kein neuer Server gestartet. Zum Sichten bitte die Seite neu laden.
+
+Wie ausdrücklich gewünscht zuerst nur den Demo-Hinweis bereitgestellt. Veröffentlichung und Build sind noch unverändert; die freigegebene Aufnahme der Demo ohne PGR-Verlinkung folgt nach der lokalen Sichtung. Kein Commit, Push oder Veröffentlichung.
+
+## 2026-12-04 15:50 – Benutzer: Veröffentlichung vorbereiten, zuerst Demo-Hinweis
+
+1) ok, bitte aufnehmen
+2) ja, bitte machen
+3) gute Idee nicht verlinken, dannist das nur schlecht auffindbar
+4) Bitte ZUERST den mitlaufenden Demotext bereit stellen damit ich mir das lokal ansehen kann
+
+## 2026-12-04 15:50 – KI: Reihenfolge
+
+Ich ergänze zuerst den beim Scrollen sichtbaren Demo-Hinweis. Die Veröffentlichung bereite ich danach vor; eine Verlinkung auf der PGR-Startseite kommt nicht dazu. Kein Commit oder Push freigegeben. Ein neuer lokaler Serverstart benötigt gemäß bestehender Vereinbarung eine gesonderte Freigabe.
+
+## 2026-12-04 15:48 – KI: Empfehlung zur öffentlichen Demo
+
+Merge und Push auf main sind grundsätzlich der passende Veröffentlichungsweg, reichen für die Pfarrheim-Demo aktuell aber nicht: Der Build kopiert pfarrheim/ noch nicht nach dist/ und GitHub Actions bereitet die ignorierten Pfarrheim-WebP-Bilder bisher nicht auf. Vorher gezielt die Demo samt benötigten Assets und Bildoptimierung in den Veröffentlichungsablauf aufnehmen. Auf der PGR-Startseite weiterhin keine Pfarrheim-Werbung ergänzen; stattdessen einen direkten Link zur Unterseite teilen. noindex beibehalten.
+
+Empfohlener gut sichtbarer, auch beim Scrollen erkennbarer Demo-Hinweis: „Demoversion – zur Vorstellung des Pfarrheims. Kalenderbelegungen sind erfunden, Dokumente sind Entwürfe. Keine Buchung möglich.“ Bisheriger Hinweis ist vorhanden, könnte dafür deutlicher hervorgehoben werden. Nach diesen vorbereitenden Anpassungen genügt Merge und Push auf main für die Veröffentlichung. Bisher nur geprüft und empfohlen, keine Veröffentlichung oder Build-Umstellung vorgenommen.
+
+## 2026-12-04 15:47 – Benutzer: Pfarrheim-Demo dem Auftraggeber zeigen
+
+sehr schön.
+Ich will das gerne meinem Auftraggeber zeigen.
+Soll ich das dann einfach nach main mergen und pushen?
+Der Schaden das das auch andere Leute sehen ist recht gering.
+Es sollte auf der Seite des Pfarrheims deutlich sichtbar sein das es sich um eine Demoversion handelt.
+
+## 2026-12-04 15:47 – KI: Veröffentlichungsweg prüfen
+
+Ich prüfe kurz, ob ein Merge nach main die Pfarrheim-Demo bereits veröffentlichen würde und wie deutlich sie als Demo gekennzeichnet ist. Kein Merge, Push oder Veröffentlichung durch die KI beauftragt.
+
+## 2026-12-04 15:35 – Benutzer: Küchenbilder richtig einsortieren
+
+Du hast den Voraum der Küche und die Küche im Überblick nciht unter den Küchenbildern einsortiert sondern sie stehen auf der Hauptseite. Bitte korrigier das
+
+## 2026-12-04 15:35 – KI: Korrektur
+
+Ich verschiebe die Bilder „Vorraum der Küche“ und „Küche im Überblick“ in die aufklappbare Küchenbeschreibung.
+
+Ergebnis: Beide Bilder aus der Hauptübersicht entfernt und in raeume/kueche.md einsortiert; alle vier Küchen-Bildverweise geprüft und Pflegeanleitung angepasst. Zum Ansehen die Seite neu laden und „Küche und Ausstattung im Detail“ öffnen.
+
+## 2026-12-04 15:24 – KI: Eigene Fotos und Raumtexte fertig
+
+Die Räume sind in der Reihenfolge Eingangsbereich, Saal, Küche mit Vorraum, Gewölbe 1 und Gewölbe 2 eingebaut. Gewölbe 1 und 2 haben eigene Texte und Bilder. Stuhllager und moderne Sanitäranlagen stehen in einem kleineren Bereich; Parkplatz und Außenanlagen sind bebildert. Eine winterliche Außenaufnahme des Hauses ersetzt das fremde Einstiegsbild. Layout, Farbwelt, Kalender und Dokumententwürfe bleiben als Grundlage erhalten. Die früheren Internet-Beispielbilder und deren Hinweise werden nicht mehr verwendet.
+
+35 eigene Bilder gesichtet und als WebP-Kopien aufbereitet. Eine Auswahl von 22 unterschiedlichen Fotos ist über Hauptdarstellungen und aufklappbare Texte erreichbar. Die Originalfotos wurden nicht verändert. Fotoverweise stehen direkt in HTML und Markdown; Auswahl und Austausch sind in pfarrheim/README.md dokumentiert. Bilder lassen sich durch Anklicken vollständig in einem neuen Tab ansehen. Der neue Befehl npm run update:pfarrheim erzeugt nur die Pfarrheim-Bildkopien und ist im vorhandenen Demo-Starter eingebunden. Aktuelle Bilder werden beim erneuten Aufruf nicht nochmals verarbeitet.
+
+Prüfungen: sechs vorhandene Kalender-/Markdown-Tests erfolgreich; Syntax von JavaScript, neuem Optimierungsskript und Shell-Starter geprüft; 50 lokale HTML-Verweise, alle eingebetteten Markdown-Bilder, Alternativtexte und Reihenfolge geprüft; git diff --check ohne Befund. Zweiter Bildlauf: 35 Bilder bereit, 0 neu optimiert. Veröffentlichungs-Build unverändert, Pfarrheim weiterhin ausgeschlossen.
+
+Kein Server läuft derzeit. Es wurde ohne zusätzliche Freigabe kein neuer Server gestartet, daher ist die manuelle Browser-Sichtung noch offen. Start weiterhin über werkzeuge/start_pfarrheim_demo.command. Kein Commit, Push oder Veröffentlichung.
+
+## 2026-12-04 15:16 – Benutzer: Eigene Raumfotos in Pfarrheim-Demo einarbeiten
+
+Wieder auf dem Pfarrheim-Branch. Für jeden Raum wurden Bilder gemacht. Reihenfolge: Eingangsbereich, Saal, Küche mit Vorraum, Gewölbe 1, Gewölbe 2; weniger prominent Stuhllager und WC. Eingangsbereich großzügig; großer Saal mit Bühne für Feste, Veranstaltungen und Feiern; moderne Küche mit Kühlschränken, Herd, Spülmaschine, Geschirr, Tassen, Gläsern und Besteck; Gewölbe 1 für kleinere Veranstaltungen, Gewölbe 2 für Kinderbetreuung; moderne Sanitäranlagen, reichlich Bestuhlung und genügend Tische für große Feiern erwähnen; Parkplatz und Außenanlagen mit Bildern zeigen. Sinnvolle Bildauswahl selbst treffen, Benutzer ändert diese bei Bedarf manuell. Bestehendes Seitenlayout gefällt und soll erhalten bleiben. Die vorhandenen Fotos reichen für die Demo, bessere Sommerfotos folgen.
+
+## 2026-12-04 15:16 – KI: Vorgehen
+
+Ich behalte das bestehende Layout bei, sichte die neuen Fotos und ordne die Räume wie gewünscht an. Stuhllager und WC stelle ich zurückhaltender dar; Parkplatz und Außenanlagen ergänze ich mit einer passenden Bildauswahl.
+
 ## 2026-11-29 23:03 – KI: Lokale Demo gestartet
 
 Die Demo läuft unter http://127.0.0.1:8000/pfarrheim/ . Der Start erfolgte über start_pfarrheim_demo.command in einem eigenen Terminalfenster; das Skript öffnet die Adresse im Browser. Erreichbarkeit mit HTTP 200 bestätigt. Der Server bleibt für die Sichtung durch den Benutzer aktiv. Zum Beenden das zugehörige Terminalfenster schließen oder Ctrl+C drücken. Die Regel zur ausdrücklichen Freigabe vor dem Start lokaler Server wurde in SKILL.md ergänzt.

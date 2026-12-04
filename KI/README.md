@@ -247,14 +247,14 @@ Da die Website öffentlich und statisch ausgeliefert wird, sind verwendete Bilde
 
 Unter `pfarrheim/` liegt ein eigenständiger, für Handys geeigneter Singlepage-Entwurf zum Pfarrheim Oberbergkirchen. Er gehört inhaltlich nicht zum Pfarrgemeinderat und verwendet deshalb weder dessen Logo noch dessen warme Farbwelt. Die neutrale Textmarke und die kühlere Gestaltung in Blaugrün bleiben erhalten.
 
-Schritt 1 dient als Beispielseite für das Gespräch mit der Kirchenverwaltung. Eigene Fotos und endgültige Texte, freigegebene Vertragsdokumente sowie echte Belegungsdaten folgen erst später.
+Schritt 1 dient als Beispielseite für das Gespräch mit der Kirchenverwaltung. Eigene Winterfotos und erste Raumtexte sind bereits eingebunden. Verbesserte Sommerfotos, ergänzende Raumdaten, freigegebene Vertragsdokumente sowie echte Belegungsdaten folgen später.
 
 Die Demo umfasst:
 
 - Räume für Seminare, Vereinsveranstaltungen und Familienfeiern,
-- großen Saal mit Bühne, zwei einzeln oder über Doppeltür gemeinsam nutzbare Gewölberäume und Küche,
+- Räume in der Reihenfolge Eingangsbereich, großer Saal mit Bühne, Küche mit Vorraum, Gewölbe 1 für kleinere Veranstaltungen und Gewölbe 2 für Kinderbetreuung; Stuhllager und moderne Sanitäranlagen erscheinen weniger prominent,
 - Ausstattung: Industriespülmaschine, Herd, Kühlschränke, Tische und Bestuhlung, WLAN, Parkplatz und Garten,
-- gekennzeichnete, lokal gespeicherte Internet-Beispielbilder mit Bildnachweisen,
+- eigene Winterfotos der Räume, des Parkplatzes und der Außenanlagen; die ursprünglichen Internet-Beispielbilder sind ersetzt,
 - aufklappbare Raumtexte aus Markdown-Dateien mit eingebetteten Bildern,
 - Belegungskalender mit Monatsansicht, Raumfilter und Tagesdetails aus `pfarrheim/belegung.csv`,
 - erfundene Einträge für Dezember 2026 und Januar 2027; Status Belegt, Vorgemerkt und Gesperrt,
@@ -264,9 +264,11 @@ Die Demo umfasst:
 
 Eine Kooperation mit einem Wirt für Speisen wird erwogen und nicht als bereits verfügbares Angebot dargestellt. Der Kalender nimmt keine Buchungen vor. Er enthält keine Namen oder Kontaktdaten; die eigentliche Vereinbarung erfolgt später telefonisch oder per E-Mail mit dem Pfarrsekretariat. Raumgrößen, zugelassene Personenzahlen, Preise und organisatorische Regeln sind noch abzustimmen.
 
+Eigene Fotos werden mit `npm run update:pfarrheim` als WebP-Kopien unter `pfarrheim/bilder/optimiert/` aufbereitet. Die Originale bleiben erhalten; ein Katalog dokumentiert die verfügbaren Bildpfade. Die Karten verwenden HTML, die ausführlichen Raumtexte Markdown, sodass die Bildauswahl von Hand geändert werden kann.
+
 Die lokale Demo wird mit `werkzeuge/start_pfarrheim_demo.command` gestartet. Pflegeanleitung und CSV-Regeln stehen in [pfarrheim/README.md](../pfarrheim/README.md).
 
-Der Entwurf bleibt ausschließlich lokal. Er wird vom Veröffentlichungs-Build nicht nach `dist/` kopiert, nicht in die Sitemap aufgenommen und auf der PGR-Seite nicht verlinkt. Die Demo und ihre Dokumente sind außerdem als `noindex, nofollow` gekennzeichnet. Gerätespezifische Angaben zur Waschmaschine werden erst ergänzt, wenn Hersteller, Modell beziehungsweise Originalanleitung vorliegen.
+Die öffentliche Bereitstellung als direkt erreichbare Demo ist nach Sichtung des mitlaufenden Hinweises freigegeben. Der Veröffentlichungs-Build bereitet die Pfarrheim-Bilder automatisch auf und kopiert die benötigten Dateien nach `dist/pfarrheim/`. Originalfotos und interne Pflegedateien werden nicht ausgeliefert. Die Demo wird nicht in die Sitemap aufgenommen und auf der PGR-Seite nicht verlinkt. Die Demo und ihre Dokumente sind außerdem als `noindex, nofollow` gekennzeichnet. Gerätespezifische Angaben zur Waschmaschine werden erst ergänzt, wenn Hersteller, Modell beziehungsweise Originalanleitung vorliegen.
 
 ## Anbieterkennzeichnung
 

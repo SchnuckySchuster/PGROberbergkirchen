@@ -5,13 +5,20 @@ unsetopt BG_NICE 2>/dev/null || true
 projekt_ordner="${0:A:h:h}"
 cd "$projekt_ordner" || exit 1
 
-for programm in python3 curl open lsof; do
+for programm in node python3 curl open lsof; do
   if ! command -v "$programm" >/dev/null 2>&1; then
     echo "Fehler: $programm wurde nicht gefunden."
     read "?Zum Schließen die Eingabetaste drücken …"
     exit 1
   fi
 done
+
+echo "Pfarrheim-Bilder werden für die Vorschau vorbereitet …"
+if ! node scripts/optimize-pfarrheim-images.mjs; then
+  echo "Die Bilder konnten nicht vorbereitet werden. Bei fehlenden Abhängigkeiten bitte im Projektordner npm install ausführen."
+  read "?Zum Schließen die Eingabetaste drücken …"
+  exit 1
+fi
 
 port=8000
 while lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; do

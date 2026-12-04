@@ -1,6 +1,16 @@
 import { ROOMS, STATUSES, parseBookings, bookingsFor, escapeHtml, renderRoomMarkdown } from './kalender.mjs';
 
 const $ = selector => document.querySelector(selector);
+const demoHeader = $('.demo-header');
+if (demoHeader) {
+  // Sprungziele bleiben auch bei mehrzeiligem Demo-Hinweis sichtbar.
+  const updateHeaderHeight = () => document.documentElement.style.setProperty(
+    '--sticky-header-height', `${demoHeader.getBoundingClientRect().height}px`
+  );
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(demoHeader);
+  else window.addEventListener('resize', updateHeaderHeight);
+}
 const menu = $('#mainNav');
 const menuButton = $('.menu-toggle');
 function closeMenu() {

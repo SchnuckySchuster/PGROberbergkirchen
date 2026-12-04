@@ -272,7 +272,7 @@ Alle über GitHub Pages veröffentlichten Bilder sind grundsätzlich öffentlich
 - `index.html` – Seitenstruktur
 - `styles.css` – Gestaltung und responsive Darstellung
 - `app.js` – Diashow, Termine, Artikel und Dialoge
-- `pfarrheim/` – lokaler, nicht veröffentlichter Entwurf für das Pfarrheim
+- `pfarrheim/` – direkt erreichbare Pfarrheim-Demo ohne Verlinkung auf der PGR-Startseite
 - `redaktioneller_inhalt/` – alle redaktionell gepflegten Inhalte
 - `scripts/` – Erzeugung der JSON-Kataloge
 - `werkzeuge/aktualisieren.command` – Aktualisierung aller Kataloge per Doppelklick
@@ -288,4 +288,4 @@ Die Website verwendet keine externen Schriftarten, keine Analyse- oder Trackingd
 
 Die vorhandene Unterseite unter `pfarrheim/` wird als lokale Vermietungsdemo weiterentwickelt. Zum Ansehen auf `werkzeuge/start_pfarrheim_demo.command` doppelklicken. Dieser Start ist unabhängig von der PGR-Vorschau und veröffentlicht nichts.
 
-Die Demo zeigt Räume, Beispielbilder, einen Belegungskalender aus `pfarrheim/belegung.csv` und herunterladbare Dokumententwürfe. Alle Belegungen sind erfunden. Die [Pflegeanleitung](pfarrheim/README.md) beschreibt Kalender, Raumtexte und Dokumente. Das Pfarrheim bleibt aus dem Veröffentlichungspaket ausgeschlossen.
+Die Demo zeigt Räume mit eigenen Fotos, einen Belegungskalender aus `pfarrheim/belegung.csv` und herunterladbare Dokumententwürfe. Alle Belegungen sind erfunden. Die [Pflegeanleitung](pfarrheim/README.md) beschreibt Kalender, Raumtexte und Dokumente. Die Pfarrheim-Demo wird unter `/pfarrheim/` mitveröffentlicht, bleibt auf der PGR-Startseite unverlinkt und ist als `noindex` gekennzeichnet.

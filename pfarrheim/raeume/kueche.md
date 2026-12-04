@@ -1,13 +1,21 @@
-### Gut ausgestattet für Ihre Veranstaltung
+### Modern ausgestattet – mit eigenem Vorraum
 
-Die Küche verfügt über eine Industriespülmaschine, einen Herd und Kühlschränke. Ob und in welchem Umfang Sie die Küche benötigen, besprechen Sie bei Ihrer Anfrage.
+Die Küche verfügt über Kühlschränke, einen Herd und eine Industriespülmaschine. Geschirr, Tassen, Gläser und Besteck sind ebenfalls vorhanden. Damit ist vieles für die Versorgung Ihrer Gäste bereits im Haus.
 
-![Beispielbild einer Küche – keine Aufnahme des Pfarrheims](../bilder/beispiel-kueche.jpg)
+![Die Küche im Überblick](../bilder/optimiert/kueche/kueche_panorama.webp)
 
+![Herd und Backofen in der Küche](../bilder/optimiert/kueche/herd.webp)
+
+![Die Industriespülmaschine](../bilder/optimiert/kueche/spuehlmaschine.webp)
+
+Der Vorraum ergänzt den Küchenbereich. Welche Ausstattung Sie für Ihre Veranstaltung benötigen und wie Sie die Küche nutzen möchten, besprechen Sie bei Ihrer Anfrage.
+
+![Der Vorraum der Küche](../bilder/optimiert/kueche/kuechenvorraum.webp)
+
+- Kühlschränke und Herd
 - Industriespülmaschine
-- Herd
-- Kühlschränke
+- Geschirr und Tassen
+- Gläser und Besteck
+- Eigener Vorraum
 
-Die Küchennutzung wird im Beispielkalender separat dargestellt. Eine Saalbelegung bedeutet dort nicht automatisch, dass auch die Küche belegt ist.
-
-**Später ergänzen:** Eigene Fotos, Geräteangaben, Einweisung, vorhandenes Geschirr und verbindliche Reinigungsregeln. Eine Kooperation mit einem Wirt wird erwogen, ist aber noch nicht vereinbart.
+Die Küche wird im Kalender separat geführt. Bitte bei Bedarf zusätzlich zu Ihrem Veranstaltungsraum prüfen und anfragen. Eine Kooperation mit einem Wirt für die Bewirtung wird weiterhin erwogen und ist noch nicht vereinbart.

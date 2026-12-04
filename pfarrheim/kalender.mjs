@@ -66,7 +66,7 @@ export function renderRoomMarkdown(source, sourceUrl) {
       const url = new URL(image[2], sourceUrl);
       const base = new URL('../', sourceUrl);
       if (url.origin !== base.origin || !url.pathname.startsWith(`${base.pathname}bilder/`)) throw new Error('Nur lokale Raumbilder aus bilder/ sind erlaubt.');
-      result.push(`<figure><img src="${escapeHtml(url.href)}" alt="${escapeHtml(image[1])}" loading="lazy"><figcaption>${escapeHtml(image[1])}</figcaption></figure>`);
+      result.push(`<figure><a class="photo-link" href="${escapeHtml(url.href)}" target="_blank" rel="noopener" aria-label="${escapeHtml(image[1])} – Bild vergrößern"><img src="${escapeHtml(url.href)}" alt="${escapeHtml(image[1])}" loading="lazy" decoding="async"></a><figcaption>${escapeHtml(image[1])}</figcaption></figure>`);
     } else if (/^- /.test(line)) {
       if (paragraph.length) flush();
       items.push(line.slice(2));
